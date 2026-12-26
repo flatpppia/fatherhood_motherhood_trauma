@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>父性 / 母性创伤测试</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#263f35;--green:#386d54;--dim:#546b5e;--line:#dce6d8;--paper:#fffef9;--wash:#eef5e9;--gold:#925b2e}
+body{margin:0;background:radial-gradient(ellipse at 50% 10%,#fffcf1,transparent 65%),linear-gradient(145deg,#f5faf1,#e9f3e7);background-attachment:fixed;color:var(--ink);font:16px/1.75 "PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+svg{display:block;flex:none}
+.pattern{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.1;z-index:-1}
+.wrap{width:min(720px,100% - 36px);margin:auto}
+header,.row,.meta,button,.privacy,.tags,.foot{display:flex;align-items:center;gap:10px}
+header,.row{justify-content:space-between}
+header{padding:18px 4px 16px}
+.privacy,.foot{font-size:14px;color:var(--dim);gap:6px}
+.card,dialog{background:var(--paper);border-radius:24px;border:1px solid var(--line);box-shadow:0 14px 48px #435c3310,0 3px 8px #71572b05;overflow:hidden}
+.hero{text-align:center;padding-top:27px;background:linear-gradient(#fffcf3,#fff8e6)}
+h1,h2,h3,p{margin:0}
+h1,h2,.serif{font-family:"Songti SC",SimSun,"Noto Serif CJK SC",serif;line-height:1.45}
+h1{font-size:clamp(26px,5.4vw,42px);letter-spacing:.045em}
+.hero p{margin:9px 12px 16px;color:var(--dim);letter-spacing:.05em}
+.meta,.foot{justify-content:center}
+.meta{font-size:15px;gap:9px;color:var(--green)}
+.meta i{width:4px;height:4px;border-radius:50%;background:#c6a56b;margin:0 7px}
+.scene{display:block;width:100%;margin-top:5px;pointer-events:none}
+.pad{padding:28px 38px}
+h2{font-size:25px}
+h3{font-size:18px;line-height:1.6}
+p+p,p+h3,h3+p,details,.gap,.tags{margin-top:12px}
+p{color:#41584b}
+.intro{padding-top:23px}
+.intro h2{font-size:21px;display:flex;align-items:center;gap:9px}
+.intro p{margin-top:7px}
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.line{background:#eff5eb;border-radius:16px;padding:13px 17px;color:var(--dim);font-size:15px}
+.line b{display:flex;gap:8px;align-items:center;font-size:17px;margin-bottom:3px;color:var(--green)}
+.line:last-child,.warm{background:#fdf3e5}
+.line:last-child b,.warm b{color:var(--gold)}
+button,summary{cursor:pointer;color:var(--green);font:inherit}
+button{min-height:46px;justify-content:center;background:transparent;border:0;border-radius:14px;padding:8px 14px;font-weight:600;transition:background .18s}
+button:disabled{background:#e8ede5;color:#6a786e;cursor:default;box-shadow:none}
+button:hover:enabled{background:#eaf2e5}
+.primary{background:var(--green);color:white;box-shadow:0 5px 12px #304d3615}
+.primary:hover:enabled{background:#2c5944}
+.start{width:100%;margin-top:21px;font-size:18px;min-height:55px;gap:14px}
+:focus-visible{outline:3px solid #ae6f2c;outline-offset:3px}
+.foot{padding:17px 0 25px}
+#notice:empty,#memory:empty{display:none}
+#memory,.note{background:#fff1dc;color:#74471e;border-radius:14px;padding:12px 16px;margin-bottom:12px}
+#notice{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;z-index:8;color:white;background:#294f3e;padding:10px 18px;border-radius:18px;box-shadow:0 6px 24px #25372420}
+.top{position:sticky;top:0;background:#f5f9f0;z-index:2;border-radius:18px;padding:8px 18px 15px;border:1px solid var(--line);margin-bottom:14px}
+.top b{font-size:17px}
+progress{display:block;width:100%;height:8px;accent-color:var(--green);border:none;border-radius:8px;overflow:hidden;background:#dce6da}
+progress::-webkit-progress-bar{background:#dce6da}
+progress::-webkit-progress-value{background:#648f70;border-radius:9px}
+.muted,small{color:var(--dim);font-size:15px}
+.kicker{font-size:15px;letter-spacing:1px;color:var(--green);font-weight:bold;margin-bottom:6px}
+#question{font:bold 20px/1.65 "Microsoft YaHei",sans-serif;letter-spacing:0;margin:7px 0 21px}
+.options{display:grid;gap:10px}
+.option{border:1px solid var(--line);background:white;justify-content:flex-start;text-align:left;font-weight:400;padding:12px 18px;min-height:54px;color:var(--ink)}
+.option:before{content:"";border:1.5px solid #a4b8a7;border-radius:50%;width:19px;height:19px;flex:none}
+.option[aria-pressed=true],.option[aria-pressed=true]:hover{background:#e5f1e1;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);color:#254835;font-weight:bold}
+.option[aria-pressed=true]:before{content:"✓";text-align:center;line-height:19px;background:var(--green);border-color:var(--green);color:white}
+.nav{margin-top:22px;border-top:1px solid var(--line);padding-top:17px}
+.nav button{min-width:116px}
+.outline{border:1px solid #c8dac9}
+dialog{color:var(--ink);padding:26px;width:min(400px,90%);overflow:auto}
+dialog::backdrop{background:#203b3460}
+.banner,.summary{margin-bottom:16px}
+.banner{background:#fff3e1;border-color:#ebc492}
+.banner h2,.banner strong{color:#85451e}
+.summary{background:linear-gradient(130deg,#fffdf5,#f2f7e9)}
+.summary h1{font-size:32px}
+.tags{flex-wrap:wrap;gap:7px}
+.tag{background:#dfeddf;color:#315b44;font-size:15px;padding:4px 12px;border-radius:20px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 -6px}
+.tools button{font-size:15px;padding:7px 10px}
+.pages{overflow:visible}
+article{touch-action:pan-y pinch-zoom;animation:show .24s ease-out}
+@keyframes show{from{opacity:.5;transform:translateY(5px)}}
+.box,blockquote{padding:16px 19px;border-radius:16px;margin:16px 0 0;background:var(--wash)}
+blockquote{background:#fbf4e6;color:#614c31}
+summary{font-weight:bold;min-height:44px;padding:8px 0}
+details{border-top:1px solid var(--line)}
+.pager{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;background:var(--paper);padding:14px 24px;border-top:1px solid var(--line);border-radius:0 0 24px 24px;box-shadow:0 -5px 18px #25352305}
+.dots{display:flex}
+.dots button{padding:0;width:30px}
+.dots button:after{content:"";width:9px;height:9px;background:#c9d8c9;border-radius:8px}
+.dots [aria-current=true]:after{background:var(--green);width:20px}
+.end{margin:16px 0}
+.end .tools{justify-content:center}
+li+li{margin-top:10px}
+ol{padding-left:24px}
+@media(max-width:560px){
+header{padding:15px 0}
+.hero{padding-top:26px}.hero p{font-size:15px;letter-spacing:0}
+.scene{margin-top:1px;width:116%;margin-left:-8%}
+.pad{padding:21px 18px}.lines{grid-template-columns:1fr;gap:8px}.line{padding:10px 13px}
+.top{padding:5px 10px 11px}.top b{font-size:15px}.top button{padding:4px;font-size:15px}
+#question{font-size:18px;margin-bottom:14px}.option{min-height:47px;padding:9px 12px}.options{gap:8px}
+.pager{padding:9px 6px}.pager>button{padding:6px;font-size:15px;gap:2px}.dots button{width:22px}
+.summary h1{font-size:25px}.box,blockquote{padding:14px}.nav button{min-width:0}
+}
+@media(max-width:380px){.dots button{width:18px}.pager svg{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" class="pattern" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 920">
+<defs><g id="vine" fill="#709868"><path fill="none" stroke="#709868" stroke-width="3" d="M-20 475Q180 320 163 -20"/><path d="M151 151Q20 128 16 26Q132 39 151 151M125 258Q31 248 5 153Q112 175 125 258M139 209Q132 86 261 48Q247 161 139 209M80 347Q102 215 230 214Q180 312 80 347M39 392Q-55 341 -18 243Q43 291 39 392M31 432Q119 319 223 364Q153 431 31 432"/></g></defs>
+<use href="#vine"/><use href="#vine" transform="translate(1440 920) rotate(180)"/>
+<g fill="none" stroke="#769469" stroke-width="2"><path d="M-20 750Q140 585 385 706T890 396T1500 160"/><path d="M-20 780Q140 615 385 736T890 426T1500 190"/></g></svg>
+<div class="wrap">
+<header><svg style="margin:6px 0" width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path fill="#47795e" d="M16 30Q0 26 3 8Q20 12 16 30M17 33Q16 15 34 14Q33 30 17 33"/></svg>
+<div class="privacy" id="private"></div></header>
+<div id="memory" role="status"></div><div id="notice" role="status" aria-live="polite"></div>
+<main id="app"></main>
+</div>
+<dialog id="confirmReset" aria-labelledby="resetTitle"><h3 id="resetTitle">确定要清除当前进度并重新开始吗？</h3><div class="row gap"><button id="cancel" autofocus>取消</button><button id="clear" class="primary">确认重新开始</button></div></dialog>
+<script>
+'use strict'
+const {questions,custom,pairs,dims,empathy,choice,closing,soil}={"questions":["遇到麻烦或压力很大时，我习惯自己硬扛，很少主动开口求助。","向别人暴露脆弱或需要帮助，会让我感到不安甚至羞耻。","我害怕一旦依赖别人，就会失去控制或被人看轻。","取得成绩或被认可时，我常觉得“只是运气好”或“别人还没发现我其实不行”。","我必须持续优秀、有用，才觉得自己有价值。","即使休息或享受成果，我也很难真正放松，总觉得还不够好。","我很容易被能力强、地位高或有权威的人吸引，也特别在意他们的评价。","面对权威时，我容易紧张、讨好，或者反过来提前竖起防备、挑刺。","我内心不太看得起软弱、情绪化或“不够强”的人，包括有时看不起这样的自己。","别人靠得太近、对我太好时，我会本能想后退或拉开距离。","我很难真正相信别人会稳定地留在关系里，常做好“随时抽身”的准备。","我倾向于用冷漠、忙碌或讲道理来推开亲密感。","进入一个环境，我会先观察别人的脸色和情绪，再决定自己怎么表现。","我习惯优先照顾别人的需要，压抑自己真实的不满或需求。","别人稍微不高兴，我就会紧张，反复想是不是自己做错了。","即使没有任何人要求，我也常觉得自己亏欠别人。","休息、放松或为自己花钱时，我会产生明显的负罪感。","我总觉得自己的存在本身就在给别人添麻烦，需要不断补偿。","别人提出让我不舒服的要求时，我很难直接拒绝。","被冒犯或越界时，我常常生不起气，或者事后才反应过来。","我容易把别人的情绪和责任背到自己身上，直到被消耗殆尽。","我很容易被看起来脆弱、受伤或需要帮助的人强烈吸引。","我常想通过照顾、拯救对方来证明自己的价值，或换取关系稳定。","即使对方反复伤害我，我也容易心软、找理由继续包容。","小时候，我取得成绩或展示作品时，很难得到重要大人的明确回应和肯定。","成长中，家里常有一种“各忙各的、情感交流很少”的氛围。","我小时候常感觉自己是隐形的，情绪和需求不被当回事。","成长环境中，我常感到“只有乖、优秀、不给家里添麻烦，才值得被爱/被看见”。","我一旦失败或表现不好，就会遭到明显冷淡、批评或失望。","大人更关心我的成绩、表现和是否听话，很少问我真正开不开心。","成长中，有重要大人常对我说“我都是为了你”“我为你牺牲了很多”。","我小时候就被迫承接大人的情绪、婚姻痛苦或家庭责任，像个“小大人”。","家里常让我觉得，如果我不顺从或不够好，就会伤害或辜负爱我的人。","我的隐私、房间、交友或选择，常被重要大人随意干涉或否定。","成长环境情绪气压不稳定，我需要经常看大人脸色判断安全。","我很少被允许有自己的空间和不同意见，否则就可能被否定或惩罚。","在学校或早期社交中，我曾长期遭遇老师、教练等权威的贬低、羞辱或差别对待。","我曾在同辈中经历持续排斥、霸凌、孤立，或总被拿来比较打压。","上述家庭之外的经历，曾明显强化我“不够好/不安全/必须讨好或硬扛”的感觉。","成长中，是否至少有一个相对稳定、能让你感到被理解或支持的人？","你是否曾体验过“即使我不完美，也有人愿意接纳我”的时刻？","现在的你，是否能在一定程度上区分“过去的模式”和“当下可以选择的新反应”？","当你感到痛苦时，你目前是否有至少一个可以稍微求助或倾诉的对象？","当前这些模式在多大程度上影响你的日常生活、工作学习或亲密关系？","最近两周，你是否频繁出现强烈的无价值感、绝望感，或有伤害自己的念头？","我有时会为了迎合别人而给出不真实的回答。","我从未有过任何压力或烦恼。"],"custom":[[["是","2"],["偶尔有","1"],["没有","0"],["说不清","0"]],[["是","2"],["很少","1"],["没有","0"],["说不清","0"]],[["完全可以","2"],["有一点","1"],["很难","0"],["说不清","0"]],[["有","2"],["不确定","1"],["没有","0"]],[["几乎没有","1"],["轻微","2"],["中等","3"],["较大","4"],["很大","5"]],[["没有","1"],["偶尔闪过","2"],["较频繁","3"],["经常","4"]],null,[["否","0"],["是","1"]]],"pairs":{"C1+C2":"硬扛的冒名者","C1+C3":"孤勇型慕强者","C1+C4":"独行防备者","C2+C3":"权威焦虑的优等生","C2+C4":"不配得又怕靠近","C3+C4":"慕强又防备","E1+E2":"亏欠型讨好者","E1+E3":"高耗竭讨好者","E1+E4":"讨好型救世主","E2+E3":"愧疚的守门人","E2+E4":"愧疚型救世主","E3+E4":"无边界拯救者","C1+E1":"死扛又讨好的“懂事者”","C1+E2":"硬撑且亏欠者","C1+E3":"独立但失守者","C1+E4":"独行拯救者","C2+E1":"不够好又怕惹人者","C2+E2":"双高羞耻/愧疚者","C2+E3":"不配得且难拒绝者","C2+E4":"赎罪型拯救者","C3+E1":"权威讨好者","C3+E2":"强人亏欠者","C3+E3":"慕强又失界者","C3+E4":"慕强又救赎","C4+E1":"回避又讨好者","C4+E2":"疏离愧疚者","C4+E3":"想逃又不会拒","C4+E4":"远距离拯救者"},"dims":[{"id":"C1","name":"假性独立","goal":"不是变软弱，而是恢复“选择性依赖”的能力，区分独立与隔离。","steps":["觉察：想自己硬扛时，写一句“我其实在怕什么：怕麻烦？怕被拒？怕被看轻？”","微行动：向低风险对象提一个小请求，小到对方容易答应。","关系练习：练习说“我现在有点撑不住，但不需要你解决，只要听我说5分钟”。","心态微调：把“我只能靠自己”改成“我可以先试一件小事，把一部分给别人”。"],"easy":"先写下“我其实需要什么”。","warn":"不要突然向不可靠的人全面倾倒，也不要逼自己“必须示弱”。","help":"若求助伴随强烈羞耻/惊恐或长期孤立，建议在咨询关系中逐步练习依赖。","feeling":["也许，你很早就发现“需要别人”并不安全：说了也没人接，或一开口就被嫌麻烦。于是你学会把“没事”挂在嘴边，生病自己扛，压力自己吞，别人伸手时先拒绝。","你不是不需要依靠，而是太怕落空、欠人情或失去控制；独立成了盔甲，久了却分不清“我能自己来”和“我不敢麻烦任何人”。","可真正稳固的独立，不是把自己活成一座孤岛，而是保留选择：我可以自己扛，也可以在撑不住时把一部分交给可信的人。","你需要从“只能靠自己”转向“选择性依赖”：不必突然示弱，先从一件低风险小事开始开口求助。"]},{"id":"C2","name":"不配得感","goal":"把价值与表现解绑，从“证明”转向“存在”，练习认领好事而非用辛苦赎买位置。","steps":["觉察记录：捕捉“我不配”的自动台词，问自己“这是事实，还是我的感觉？有哪些证据支持或反驳？”","练习接受善意：被夸时只说“谢谢”，不立刻否认、转移或自贬；收到小礼物允许自己单纯开心。","建立“做到了/配得”证据清单：每天记1—2件自己做得不错的小事，用来校正归因偏差。","小行动积累底气：接一次“差点资格”的挑战（发言一次、申请一个差不多够格的项目），完成后复盘“我实际做到了什么”。","归因练习：一次成绩里拆开能力、努力、他人帮助、时机因素，允许认领属于自己的那部分。"],"easy":"每天只说一次“谢谢”；每周只记3条小证据；每次成功至少认领1%是自己的。","warn":"不要用“更拼命优秀”治不配得感，那会加固交换逻辑；不要强迫自己立刻自信或全盘接受好运；接受善意不等于欠债。","help":"若失败引发强烈自我厌恶、抑郁或自伤，或长期因“不配”回避重要机会并明显影响生活，建议寻求专业支持。","feeling":["也许，你从小就接触了太多“有条件的爱”，他们让你觉得自己本身没有价值，必须拿点什么去交换，才能得到爱意。","好事降临时，比快乐和满足先来的感受总是惶恐；当你某项成就被认可时，总是下意识归功于运气、时机或别人的帮助，却很难承认其中明明包含着自己的能力。","机会来临时，总是不由自主地感到回避，总是带着莫名的怯懦去给自我设限，用“我不适合”、“我没经验”等想法画地为牢。","可你或许从未看到，其实你根本不需要靠一直优秀，才配留下来。愿意靠近你的朋友和同伴，也是真的看到了你身上闪闪发光的一面。他们远比你更认可你自己。","你需要完成从“证明”到“存在”的转变：试着把心态从“我必须证明自己配得上”，转向“我存在本身就有价值，无需证明”。“不配得感”只是一种主观感受，而非客观事实。你的价值，不需要由外界来定义。"]},{"id":"C3","name":"慕强/权威焦虑","goal":"权威祛魅，把评价还原为信息，恢复内部标准；不把“慕强”翻转成“仇视权威”，也不靠鄙视软弱维持安全。","steps":["觉察：写下面对权威时的身体反应与自动念头：紧张、讨好、挑刺、还是想证明？","微行动：给一位权威写3个普通/局限处，练习“他也是人”。","关系练习：在评价场景里把“他认可=我有价值”改成“他的评价只是一部分信息”。","心态微调：允许自己尊重强者但不交出自我价值；也练习不鄙视“弱”，包括自己脆弱的时候。"],"easy":"只写1个权威的普通处；被评价时先做一次呼吸再回应。","warn":"不要从慕强翻转到全盘仇视权威，那仍是把权力放中心；不要用更严苛的自我鞭策换安全。","help":"若权威场景引发强烈惊恐、暴怒、长期自我贬低或反复权力冲突，建议探索权威关系创伤。","feeling":["也许，你曾长期把某个强者或权威的目光当成尺子：被认可才安全，被否定就整个人往下沉。你既渴望靠近强者，又可能提前挑刺防备；同时很难容忍软弱——包括自己脆弱的时候。","这常不是功利，而是曾把“被强者看见”当成生存策略，也把“弱=危险/没用”内化得太深。","可尊重强者不等于交出自我价值，慕强与鄙视软弱常是一体两面；一个人普通、脆弱，也不该因此失去被善待的资格。","你需要从“由权威定义价值”转向“把评价还原为信息”：他认可我，很好；他不认可，也不等于我一无是处。"]},{"id":"C4","name":"防备回避","goal":"从“靠近就撤”转向“分级靠近”，恢复“亲密可分级、边界可调节”的安全感。","steps":["觉察：想逃时先停10秒，分辨是“真实危险”还是“旧警报”。","微行动：对安全的人多分享5%的小事，不一次全暴露。","关系练习：练习说“我需要一点空间，但我没有不要你”。","心态微调：把“靠近就会失控”改成“我可以慢慢试，也可以随时设边界”。"],"easy":"想逃时只做一次深呼吸/延迟10分钟再消失；先对低风险的人多回一句真实感受。","warn":"不要用突然消失、冷处理代替表达；也不要逼自己立刻进入高亲密关系。","help":"若亲密触发强烈闪回、解离、恐慌，或反复进入“靠近—逃跑”循环并严重影响关系，建议创伤知情咨询。","feeling":["也许，你并非天生冷淡。你只是曾在靠近后受过伤、被侵入过边界，或长期面对不可预测的情绪，所以身体先学会后退：别人一对我好，就想拉开距离；关系变近，先准备抽身。","你可能用忙碌、冷漠或讲道理给亲密降温，表面不需要任何人，内心却也会在夜里希望有人能接住你。","你不是不想要亲密，你只是需要一种不会吞没你、不会突然伤害你的亲密。想退时，不一定要消失，也可以先停一下，分清是危险还是旧警报。","你需要从“靠近就撤”转向“分级靠近”：保留空间可以，但别替未来提前判死刑。"]},{"id":"E1","name":"过度讨好","goal":"从“立刻满足”转向“先问自己”，恢复延迟答应与小范围表达需求的能力。","steps":["觉察：每天记录一次“我其实不愿意但答应了”的场景。","微行动：练习延迟答应：“我想一下，晚点回复你。”","关系练习：提一个低风险小需求，如“这次我想选我喜欢的”。","心态微调：把“别人不高兴=我危险”改成“别人情绪是别人的，我可以关心但不全责”。"],"easy":"每天只记一次真实感受；拒绝前先给自己10秒。","warn":"不要从讨好突然变成攻击性拒绝；先练温和边界，而非报复性反弹；不要把“体贴”和“讨好”混为一谈。","help":"若拒绝会引发强烈恐惧、惊恐或关系解离，或长期耗竭并影响生活，建议在咨询中练习边界。","feeling":["也许，你很早就学会读空气：谁皱了眉、谁叹了口气，你先紧张；桌上最后一块、话题里最委屈的位置，你先让。别人稍微不高兴，你就反复想是不是自己做错了。","你不是没主见，而是曾把“让别人满意”当成安全通行证；习惯压抑真需求，事后又委屈反刍。","但体贴是善意，讨好是求生。别人情绪是别人的课题，你不需要靠一直让人满意，才换得到不被丢下。","你需要从“立刻满足”转向“先问自己”：可以延迟答应，可以说“我想一下”，也可以让别人的失望待一会儿。"]},{"id":"E2","name":"存在愧疚","goal":"从“不断补偿”转向“责任归还”，区分“我的责任”与“别人的情绪/牺牲”，允许休息无需赎罪。","steps":["觉察：愧疚出现时写“这是谁的责任？我实际做了什么？”","微行动：休息前对自己说“我休息不需要赎罪/不需要先挣得”。","关系练习：拒绝一次不合理补偿要求，允许对方失望。","心态微调：把“我存在就是麻烦”改成“我的存在不需要道歉，关系可以协商”。"],"easy":"休息前只写一句“我现在需要休息”；把“我欠谁”改写成“我实际答应了什么”。","warn":"不要用过度付出来缓解愧疚；也不要把愧疚全盘甩给别人而失去反思。","help":"若愧疚伴随严重抑郁、自我惩罚、自伤，或长期被牺牲感压垮，优先专业支持。","feeling":["也许，你很早就被迫懂事，承接了大人的情绪、牺牲感或家庭责任。于是你总觉得自己的位置是借来的：休息像偷懒，享受像预支，别人辛苦一点，你就下意识自责。","你背的不只是自己的路，还有“我必须补偿才配存在”的旧债；哪怕没人要求，也总觉得自己亏欠。","可这份亏欠感，来自你曾被放进的位置，不等于客观债务。你存在本身不需要道歉，休息也不需要先赎罪。","你需要从“不断补偿”转向“责任归还”：分清哪些是我的责任，哪些是别人的情绪与牺牲；允许自己先把人生还给自己。"]},{"id":"E3","name":"边界模糊","goal":"从“事后崩溃”转向“低风险练习”，从身体感受入手恢复“我不舒服”作为合法信号，分级拒绝。","steps":["觉察：记录一次越界时身体信号（胃紧、僵、想逃）。","微行动：练一句低风险拒绝：“这个我现在不方便。”","关系练习：被冒犯时先离开现场或延迟回应，不逼自己当场战斗。","心态微调：把“拒绝会毁掉关系”改成“边界是关系的说明书，不是攻击”。"],"easy":"被越界后先离开现场3分钟；只练一句“我想一下”。","warn":"不要一开始挑战高危关系；先在小事和低风险关系里练；不要把当场僵住等同于自己软弱。","help":"若边界场景触发强烈冻结、解离，或处在亲密暴力/持续侵害风险中，优先专业与安全支持。","feeling":["也许，你曾发现说“不”并不安全，或根本没人听。于是你学会忍一下、再忍一下；被冒犯时当场僵住，事后才气得发抖，还替对方找理由。","你不是软弱或没原则，而是边界曾被迫失效；久而久之，连自己的身体信号都变得不敢信。","但边界不是攻击，是关系的说明书。不舒服就是合法信号，拒绝不会自动毁掉真正安全的关系。","你需要从“事后崩溃”转向“低风险练习”：先在小事上练一句“这个我现在不方便”，高危场景可以先离开，不必逼自己当场战斗。"]},{"id":"E4","name":"救赎欲","goal":"从“我来救你”转向“我只能陪你一部分”，识别拯救幻想，责任归还，区分支持与承担。","steps":["觉察：想救对方时问“这是我的责任，还是我的旧剧本？”","微行动：把“我能救他”改成“我只能支持他一部分，他有自己的责任”。","关系练习：不立刻给方案，先问“你需要我听，还是需要建议？”","心态微调：把“不被需要=没价值”改成“我本身可以留在关系里，不必靠拯救”。"],"easy":"只问一次“这是谁的责任”；想立刻介入时先延迟10分钟。","warn":"不要用“彻底冷漠”来矫正救赎欲；不是不善良，而是不越界承担；不要靠拯救换不被抛弃。","help":"若反复进入伤害性关系、难以离开，或长期共依赖耗竭，建议咨询处理依恋与关系模式。","feeling":["也许，你太熟悉“想被救”的感觉，于是把伞撑给了别人。你总能在人群里一眼看见脆弱者，像看见过去的自己；你怕放手对方就碎，也怕自己不被需要。","你照顾了很多，却很少问：那谁来接住你？无底线包容之后，又常因耗尽而崩溃、内疚。","可共情不等于承担，你救不了所有人，也不需要靠拯救谁来换爱或留在关系里。支持他，不等于替他活。","你需要从“我来救你”转向“我只能陪你一部分”：问一句“这是我的责任吗”，也练习允许自己被照顾。"]}],"empathy":["我想，也许你看到这些描述时，会有一点被说中的沉重。\n但请记得：这些不是你的缺陷，是你当时为了安全、被认可、不被抛下而学会的办法。它们曾帮你活过一些不容易的时刻。现在你只是多了一个机会，看看哪些还合用，哪些可以慢慢换。","我想，也许你只是某些时刻会被扎一下：被评价时、关系变近时、休息时。它们还没有定义你，更像是旧天气留下的敏感点。小步照顾就够，不必把自己当病人。","我想，也许你并没有走过完全轻松的路，只是你现在的支持、反思或后来的关系，已经让那些波动没有固化成主导模式。这份弹性不是理所当然，值得被看见，也值得被继续维护。","我想，也许过去确实有过不轻的波动，但你已经在某些夜里把自己重新接住过。你现在的平稳不是“没受过伤”，而是你长出了修复力。这不是运气，是你的能力。","我想，也许你平时还能撑住，只是环顾四周时，能说真话的人太少。缺的往往不是意志力，而是可依靠的支点。补支持不是软弱，是基础设施。","我想，也许你现在正处在很黑的一段里。先不急着分析过去，也不急着变好。先让你安全下来，先有人陪着你，比任何解释都重要。专业帮助不是最后一步，可以是第一步。","这次作答里可能有些矛盾或极端选项，结果参考性有限。没关系，不必根据它给自己下结论。等你更安静、更愿意诚实面对自己时，再看也不迟。"],"choice":"这份结果不是命令书，只是一面镜子。\n有些模式曾经帮你撑过很难的时刻，甚至现在仍在保护你。如果维持现状让你更安全、更能应付生活，那么“暂时不改”完全可以是你当前的最优解。有些“创伤后反应”未必全是坏事，只要它能让你当下更稳、更少受伤，维持现状也可以是一种合理选择。\n\n我们唯一希望守住的底线是：不因为自己受过伤，就把痛转嫁给无辜的人。这不是道德绑架，而是保护关系，也保护你不被旧循环继续消耗。\n\n如果有一天，你想走向新的地方，不必等彻底准备好，也不必对过去宣战。只在下一次类似情境里，试一个很小的不同选择就够。\n“有时候，命运会反复向你出题，直到你做出不同的答案。”\n但答不答、何时答、用什么速度答，笔都在你手里。\n","closing":"不要怕。就算你此刻目之所及空无一人，在你背后、或在你前方，仍有千千万万和你相似的人，正埋头走着。\n你们可能不认识，但你们踩过相似的夜路、咽下过相似的沉默。你并不奇怪，也不是唯一。有人看见过你的脆弱，也会有人接住你的阴影。","soil":["情感缺席/忽视","有条件肯定/高要求","情感绑架/角色倒置","边界侵入/不可预测","外部权威/同辈强化"]}
+const $=id=>document.getElementById(id)
+const paths={
+ lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+ list:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 12h6M9 16h4"/>',
+ next:'<path d="M3 12h17m-7-7 7 7-7 7"/>',prev:'<path d="M21 12H4m7-7-7 7 7 7"/>',
+ leaf:'<path d="M4 20 15 9M6 18Q0 5 21 3Q21 23 6 18Z"/>',
+ heart:'<path d="M12 21 4 13C-3 5 7 0 12 7 17 0 27 5 20 13Z"/>',
+ book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
+ copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/>',
+ reset:'<path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/>'
+}
+function icon(id,size=19){return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths[id]}</svg>`}
+$('private').innerHTML=icon('lock',17)+'仅保存在本机'
+
+function scene(){
+ let seed=17
+ const rand=()=> (seed=seed*16807%2147483647)/2147483647
+ function scatter(n,fn){return Array.from({length:n},(_,i)=>fn(i)).join('')}
+ function plant(x,y,size,angle,color,flower){
+ return `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${size})" fill="${color}">
+ <path d="M0 0Q-1-32 4-60" fill="none" stroke="${color}" stroke-width="1.5"/>
+ <path d="M0-11Q-19-14-19-32Q-4-30 0-11M1-22Q6-40 21-41Q16-25 1-22M2-36Q-11-40-11-55Q3-49 2-36"/>
+ ${flower?`<g transform="translate(4 -60)">${scatter(7,i=>`<ellipse rx="3.5" ry="7" cy="-6" transform="rotate(${i*51.43})" fill="#fffdf1"/>`)}<circle r="4.6" fill="#e9a64f"/></g>`:'<path d="M3-49Q-3-66 13-75Q16-59 3-49"/>'}</g>`
+ }
+ return `<svg class="scene" viewBox="0 0 720 206" aria-hidden="true">
+ <defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#fffaec"/><stop offset=".65" stop-color="#fce9bc"/></linearGradient>
+ <linearGradient id="field" x2=".2" y2="1"><stop stop-color="#b8cb89"/><stop offset="1" stop-color="#6e9a68"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ffdc89"/><stop offset="1" stop-color="#ffe9a5" stop-opacity="0"/></radialGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/></filter>
+ <g id="tree"><path fill="#638964" d="M0 0q-13-2-9-21t10-25q7 4 10 24T0 0"/><path stroke="#4e704f" stroke-width="2" d="M0 5v-33"/></g>
+ </defs>
+ <rect width="720" height="206" fill="url(#sky)"/>
+ <circle cx="403" cy="77" r="100" fill="url(#glow)"/><circle cx="403" cy="77" r="34" fill="#ffcf79"/>
+ <path fill="#fffdf4" d="M70 52q42-3 50-13t25-1q30-5 42 6l48 8ZM450 64q22-3 36-12t22 1q21-8 29 4l55 7Z"/>
+ <path d="M285 60q8-2 12 5 2-9 13-10M319 45q6-1 9 4 3-6 10-7M313 77q5-3 9 2 1-5 7-6" fill="none" stroke="#826c45" stroke-width="2" stroke-linecap="round"/>
+ <path fill="#e4dfb2" d="M0 66Q99 41 215 92T429 92T720 60V206H0Z"/>
+ <path fill="#c5d3a9" d="M0 52Q78 56 169 96T361 104T565 79T720 44V206H0Z"/>
+ <path fill="#99b695" d="M0 57Q113 119 258 111T477 118Q635 66 720 74V206H0Z"/>
+ <path fill="#789f7c" d="M0 81Q82 54 182 109T433 125T720 61V206H0Z"/>
+ ${scatter(80,()=>{let x=rand()*720;return `<ellipse cx="${x}" cy="${134-Math.abs(x-370)*.14+rand()*12}" rx="${4+rand()*14}" ry="${5+rand()*10}" fill="${rand()<.5?'#80a47c':'#96b585'}"/>`})}
+ <path fill="#d7d88d" d="M0 153Q168 100 332 128Q537 138 720 100V206H0Z"/>
+ <path fill="url(#field)" d="M0 94Q155 88 340 148Q532 123 720 92V206H0Z"/>
+ <use href="#tree" transform="translate(474 122) scale(.76)"/><use href="#tree" transform="translate(555 117) scale(1.28)"/><use href="#tree" transform="translate(574 117) scale(.9)"/>
+ <g transform="translate(486 89)"><path fill="#fff1cf" d="M0 34V15L13 2 27 16V34Z"/><path fill="#e7c895" d="M27 16H59V34H27Z"/><path fill="#a55535" d="M-5 18 12-1H46L63 18H26L12 4 0 18Z"/><path fill="#8a5336" d="M10 34V21H17V34M33 22H40V29H33ZM46 22H53V29H46ZM37 4V-6H42V4Z"/></g>
+ <path fill="#fff0bc" d="M383 129C471 136 293 144 334 153S496 167 407 206H287C434 163 282 179 298 154S470 139 383 129"/>
+ <path fill="#88a963" d="M0 123Q136 117 306 175Q152 154 0 199M720 109Q621 127 425 160Q588 146 720 202Z"/>
+ ${scatter(310,()=>{let x=rand()*720,y=rand()*77+129;return Math.abs(x-363)<92?'':`<ellipse cx="${x}" cy="${y}" rx="${rand()*3+.7}" ry="1.2" fill="${['#fff5c5','#f7cd70','#d5dd87'][Math.floor(rand()*3)]}"/>`})}
+ <path fill="#527f58" d="M0 148Q115 154 248 206H0M720 136Q594 156 482 206H720"/>
+ ${scatter(54,i=>plant(i%2?rand()*220:720-rand()*210,218,rand()*1.3+.32,rand()*80-40,['#356749','#6b955a','#a0b865','#588557'][i%4],i%4===0))}
+ <rect width="720" height="206" filter="url(#grain)" opacity=".12" style="mix-blend-mode:multiply"/></svg>`
+}
+function welcome(){
+ const resume=state.phase!=='welcome'
+ $('app').innerHTML=`<section class="card"><div class="hero">
+ <h1>父性 / 母性创伤测试</h1>
+ <p>从成长经历出发，读懂你保护自己的方式</p>
+ <div class="meta">${icon('list')}47 道题<i></i>${icon('clock')}约 8–10 分钟</div>
+ ${scene()}</div>
+ <div class="pad intro"><h2>${icon('leaf',23)}开始之前</h2>
+ <p>“父性”和“母性”指两类成长功能，与性别无关，也不特指父母本人。</p>
+ <div class="lines"><div class="line"><b>${icon('book')}能力确认线</b>规则、能力认可、独立探索时的支持</div>
+ <div class="line"><b>${icon('heart')}情感归属线</b>安全感、情感回应、归属与边界</div></div>
+ <p>这些支持可能来自父母、祖辈、老师、同伴或后来的关系。创伤往往有多种来源。这份测试用于自我探索，不能作心理诊断，也不评判任何人。</p>
+ ${resume?`<div class="box">已保存${state.phase==='test'?'上次进度（第'+(state.currentIndex+1)+'题）':'上次结果'}<div class="row"><button class="primary" data-act="resume">继续上次</button>${resetButton}</div></div>`:`<button class="primary start" data-act="start">开始探索 ${icon('next',22)}</button>`}</div></section>
+ <div class="foot">${icon('lock',16)}${available?'回答仅保存在当前浏览器，可随时暂停':'回答只在本次打开期间有效'}</div>`
+}
+const agree=['完全不符合','比较不符合','不确定','比较符合','完全符合']
+const frequency=['从未或几乎没有','偶尔','有时','经常','长期如此','记不清/不适用']
+function options(i){
+ return (custom[i-39]||[]).length&&i>=39?custom[i-39].map(([label,value])=>[label,+value]):
+ (i>=24&&i<39?frequency:agree).map((s,j)=>[s,j+1])
+}
+const key='parental_wound_test_v1'
+const fresh=()=>({version:1,phase:'welcome',answers:Array(47).fill(null),currentIndex:0,resultData:null,updatedAt:Date.now()})
+let state=fresh(),page=0,timer,slides=[],available=true,restoreText=''
+function toast(s){
+ clearTimeout(timer)
+ $('notice').textContent=s
+ timer=setTimeout(()=>$('notice').textContent='',2800)
+}
+function noMemory(){
+ available=false
+ $('memory').textContent='当前浏览器无法保存进度。可以继续作答，关闭页面后进度将丢失。'
+ $('private').textContent='仅本次有效'
+}
+function save(){
+ state.updatedAt=Date.now()
+ try{localStorage.setItem(key,JSON.stringify(state))}catch{noMemory()}
+}
+function restore(){
+ let raw
+ try{raw=localStorage.getItem(key)}catch{noMemory();return}
+ if(raw===null){
+ try{localStorage.setItem(key,JSON.stringify(fresh()))}catch{noMemory()}
+ return
+ }
+ try{
+ const s=JSON.parse(raw)
+ if(s.version!==1||!['welcome','test','result'].includes(s.phase)||!Number.isInteger(s.currentIndex)||s.currentIndex<0||s.currentIndex>=47||!Number.isFinite(s.updatedAt)||!Array.isArray(s.answers)||s.answers.length!==47||!Array.from(s.answers).every((v,i)=>v===null||Number.isInteger(v)&&options(i)[v])||s.resultData!==null&&s.phase!=='result')throw Error()
+ if(s.phase==='welcome'&&(s.currentIndex!==0||s.answers.some(v=>v!==null)))throw Error()
+ if(s.phase==='result'){
+ if(s.answers.includes(null)||JSON.stringify(calculate(s.answers))!==JSON.stringify(s.resultData))throw Error()
+ }
+ state=s
+ restoreText=s.phase==='test'?'已恢复上次进度（第'+(s.currentIndex+1)+'题）':s.phase==='result'?'已恢复上次结果':''
+ }catch{try{localStorage.removeItem(key)}catch{noMemory()}}
+}
+function jump(target){
+ target.tabIndex=-1
+ target.focus({preventScroll:true})
+ window.scrollTo(0,0)
+}
+const resetButton=`<button data-act="reset">${icon('reset',17)}重新测试</button>`
+function test(){
+ const i=state.currentIndex,part=i<24?0:i<39?1:2
+ const labels=['当下模式','成长关系体验','保护因素与当前状态']
+ const hint=['请选择最符合你日常感受的一项','请选择出现频率，记不清时可选最后一项','请选择最接近实际情况的一项'][part]
+ $('app').innerHTML=`<div class="top"><div class="row"><b>第${'一二三'[part]}部分 · ${labels[part]}</b>${resetButton}</div>
+ <progress value="${i+1}" max="47" aria-label="作答进度"></progress>
+ <div class="row gap"><span class="muted">第 ${i+1} 题 / 共 47 题</span><small>已答 ${state.answers.filter(v=>v!==null).length} 题</small></div></div>
+ <section class="card pad"><div class="muted">${hint}</div><h1 id="question">${questions[i]}</h1>
+ <div role="group" aria-labelledby="question" class="options">${options(i).map(([s],j)=>`<button data-opt="${j}" class="option" aria-pressed="${state.answers[i]===j}">${s}</button>`).join('')}</div>
+ <div class="nav row"><button class="outline" data-act="back" ${i?'':'disabled'}>${icon('prev')}上一题</button>
+ <button id="next" class="primary" data-act="next" ${state.answers[i]===null?'disabled':''}>${i===46?'查看结果':'下一题'}${icon('next')}</button></div></section>`
+ jump($('question'))
+}
+function move(i){
+ state.currentIndex=i
+ state.phase='test'
+ save()
+ test()
+}
+function advance(){
+ if(state.answers[state.currentIndex]===null)return
+ if(state.currentIndex<46)return move(state.currentIndex+1)
+ const missing=state.answers.indexOf(null)
+ if(missing!==-1){move(missing);toast('还有一道题等你回答，已回到第'+(missing+1)+'题');return}
+ state.phase='result'
+ state.resultData=calculate(state.answers)
+ save()
+ result()
+}
+
+// 缓存记录选项下标，提交时才映射分数，以区分同分选项。
+function calculate(answers){
+ const scores=answers.map((a,i)=>options(i)[a][1])
+ const sum=arr=>arr.reduce((a,b)=>a+b,0)
+ const groups=Array.from({length:13},(_,i)=>{
+ const values=scores.slice(i*3,i*3+3).filter(n=>n!==6)
+ return values.length?sum(values)/values.length:null
+ })
+ const current=groups.slice(0,8),sources=groups.slice(8)
+ const rank=(list,min)=>list.map((v,i)=>i).filter(i=>list[i]!==null&&list[i]>=min).sort((a,b)=>list[b]-list[a]||a-b)
+ const active=rank(current,2.5),strong=rank(current,3.5)
+ const protection=sum(scores.slice(39,43)),impact=scores[43],risk=scores[44]
+ // 只在两部分完整且分别全选相反端点时启用一致性兜底。
+ const extreme=[1,5].some(v=>scores.slice(0,24).every(x=>x===v)&&scores.slice(24,39).every(x=>x===6-v))
+ let type='steady'
+ if(risk>=3)type='safe'
+ else if(scores[46]===1||extreme)type='limited'
+ else if(strong.length)type='high'
+ else if(active.length)type='mild'
+ else if(sources.some(s=>s>=3.5)&&protection>=4)type='resilient'
+ else if(protection<=2)type='thin'
+ const c=sum(scores.slice(0,12)),e=sum(scores.slice(12,24))
+ const line=c-e>=6?'能力确认线为主':e-c>=6?'情感归属线为主':'双线交织'
+ const leads=active.slice(0,2)
+ const pair=leads.slice().sort((a,b)=>a-b).map(i=>dims[i].id).join('+')
+ const names=leads.map(i=>dims[i].name)
+ const title={
+ safe:'先让自己安全下来',limited:'本次结果参考性有限',
+ high:leads.length===1?names[0]+'倾向':pairs[pair]||names.join(' + ')+'复合型',
+ mild:active.length>2?'几个场景里，你可能更敏感':'整体较平稳，局部有轻度敏感点',
+ steady:'当前模式较平稳，双线弹性较好',resilient:'过去可能有波动，当前整合较好',thin:'模式较平稳，但支持网络偏薄'
+ }[type]
+ return {type,title,current,sources,protection,impact,risk,line,cap:c/12,emotion:e/12,leads,active,roots:rank(sources,2.5).slice(0,2)}
+}
+const tiers={safe:'安全优先型',limited:'可信度低型',high:'高突出模式型',mild:'轻度倾向型',steady:'平稳型',resilient:'已整合 / 韧性型',thin:'支持偏弱平稳型'}
+const soilText=[
+ '重要大人的回应如果常常落空，长大后也许更习惯自己消化难处。你可以承认没被看见的遗憾，寻找愿意回应你的人。',
+ '如果只有优秀时才容易得到肯定，你也许会把价值和表现绑在一起。偶尔做得不够好，也值得被爱。',
+ '如果小时候常要照顾大人的情绪，你也许会把别人的难过算作自己的责任。你可以慢慢分清哪些事该由谁承担。',
+ '当私人空间不被尊重，或周围情绪难以预测时，留意脸色、随时准备退开也许曾让你更安全。可以先给自己留一段固定的独处时间。',
+ '学校里的比较、权威的贬低或同辈的排斥，也可能加深不安。可以留意哪些环境让你放松，哪些关系能给你支持。'
+]
+const profile=[
+ '遇到难处时，你也许更愿意独自撑着，即使很累也很少求助。',
+ '得到认可时，你也许先想到运气，很难承认自己的努力和能力。',
+ '面对有影响力的人，你也许很在意评价，也会提前竖起防备。',
+ '关系变近时，你也许会用忙碌或沉默为自己留出距离。',
+ '你也许常常先看别人的脸色，把自己的愿望往后放。',
+ '你也许很怕给人添麻烦，连休息时都觉得亏欠。',
+ '遇到不舒服的要求时，你也许很难拒绝，过后才发现自己已经很累。',
+ '看见别人受伤时，你也许会把照顾对方当成留住关系的办法。'
+]
+const paragraphs=s=>s.trim().split(/\n+/).map(x=>'<p>'+x+'</p>').join('')
+const box=(title,s,warm=false)=>`<div class="box ${warm?'warm':''}"><h3>${title}</h3>${paragraphs(s)}</div>`
+const details=(title,body)=>`<details><summary>${title}</summary>${body}</details>`
+const boundary='本测试不能诊断，也无法替代专业帮助。如果你持续受到严重困扰，出现闪回、自伤念头或无法正常生活，请尽快寻求专业心理或医疗帮助。'
+const safety=`<section class="card pad banner"><h2>先照顾安全</h2><p>最近两周，强烈的无价值感、绝望感或伤害自己的念头可能较频繁地出现。<strong>如果你正处于危险中，请立即联系当地急救或心理危机干预热线。</strong></p><p>请尽快联系可信任的人，或寻求专业心理或医疗支持。你可以等到安全、有人陪伴时再看下面的内容。本测试不能替代专业帮助。</p></section>`
+function resource(r){
+ const support=r.protection>=4?'你有一些可依靠的支持或反思经验，过去的难处未必会主导现在。':r.protection===3?'目前有一定的缓冲，可以留意谁愿意听你说真话，哪些时刻你能换一种反应。':'可依靠的支持可能偏少。可以先找一个相对安全的人，试着请对方听你说几分钟。'
+ const effect=r.impact<=2?'目前影响较小，照顾好作息和关系边界就好。':r.impact===3?'目前影响中等，可以从一件让你有余力的小事开始。':'目前影响较大，请优先寻求专业支持，先让生活稳定下来。'
+ return box('保护资源 · '+r.protection+' / 8',support)+box('当前影响 · '+r.impact+' / 5',effect,r.impact>=4)
+}
+function origin(r){
+ const lines=`<p>能力确认线（${r.cap.toFixed(2)} / 5）涉及能力反馈、独立探索与外界评价。情感归属线（${r.emotion.toFixed(2)} / 5）涉及情感回应、归属和边界。分数越高，相关保护方式在回答中越常见。</p>`
+ const roots=r.roots.length?r.roots.map(i=>box(soil[i]+' · '+r.sources[i].toFixed(2),soilText[i])).join(''):'<p>成长来源信号不明显，或多种因素交织。记不清的部分可以留白。</p>'
+ return lines+'<h3>成长关系体验</h3>'+roots+'<p>家庭、学校、同伴关系和个人气质都可能参与其中。你可以先承认自己的感受，无需急着原谅谁或找谁对质。</p>'+resource(r)+details('查看各维度均分',dims.map((d,i)=>`<div class="row"><span>${d.name}</span><b>${r.current[i].toFixed(2)}</b></div>`).join('')+soil.map((s,i)=>`<div class="row"><span>${s}</span><b>${r.sources[i]?.toFixed(2)??'未计分'}</b></div>`).join('')+'<small>满分 5 分，记不清或不适用的题目不计入均分。</small>')
+}
+function practice(i,r){
+ const d=dims[i]
+ const steps=d.steps.map(s=>'<li>'+s+'</li>').join('')
+ return paragraphs(d.goal)+box('本周小行动',d.steps[1])+box('如果有点难',d.easy,true)+details('按自己的节奏分步试试','<ol>'+steps+'</ol>')+box('留意这些误区',d.warn)+(r.impact>=4?box('可以借助专业支持',d.help,true):'')
+}
+function report(r){
+ const t=r.type,out=[]
+ const add=(title,body)=>out.push({title,body})
+ const simple=t==='safe'||t==='limited'
+ const ep=empathy[['high','mild','steady','resilient','thin','safe','limited'].indexOf(t)]
+ const intros={
+ high:'这些保护方式可能曾经帮你撑过一些不容易的时刻，也可能让你在关系里很难放松。',
+ mild:'这些反应也许只在特定情境或压力下出现。可以观察它们在什么时候最明显。',
+ steady:'你在求助、面对评价和守住边界时，似乎有较多选择。即使过去有起伏，也不必勉强寻找一个解释。',
+ resilient:'成长中有些体验可能并不轻松。稳定的支持、反思或后来的关系，或许让你现在能更灵活地回应。',
+ thin:'目前两条线上的保护反应都较平稳。遇到压力时，可以多给自己留一个求助的去处。'
+ }
+ if(simple){
+ add(t==='safe'?'先有人陪你':'给自己一点时间',paragraphs(ep))
+ add('此刻可以做的选择',paragraphs('先把成长经历和模式分析放在一边。'+(t==='safe'?'可以给信任的人发一句：“我现在很难受，你能陪我一起联系专业帮助吗？”':'这次暂不推断主线或成长来源。你可以等到安静、放松时再试。'))+(t==='limited'?resource(r):''))
+ }else{
+ add('先对你说几句',paragraphs(r.leads.map(i=>profile[i]).join('')+intros[t])+ '<blockquote>'+ep+'</blockquote>'+r.leads.map(i=>details('关于'+dims[i].name,paragraphs(dims[i].feeling.join('\n')))).join('')+(r.active.length>2?'<p>其他值得留意的反应有'+r.active.slice(2).map(i=>dims[i].name).join('、')+'。</p>':''))
+ add('两条线与成长经历',origin(r))
+ }
+ add('关于“要不要改变”，决定权在你',t==='safe'?paragraphs('维持现状也可以是当前最优解。先照顾安全，不把痛转嫁给无辜的人。等命运再次出题时，要不要试一个新答案，由你决定。'):paragraphs(choice))
+ if(t==='high'){
+ const priority=i=>[4,5,6].includes(i)?0:i===0&&r.protection<=2?1:[1,2].includes(i)?2:3
+ const order=[...r.leads].sort((a,b)=>priority(a)-priority(b))
+ for(const i of order)add('如果你愿意试试 · '+dims[i].name,paragraphs(r.impact>=4?'请先安排专业支持，等感到稳定时再考虑练习。':'本周只选一个小动作就够了。感到不安时，随时可以停下来。')+practice(i,r))
+ }else if(t==='mild'){
+ add('从一个小动作开始',r.leads.map(i=>box(dims[i].name,dims[i].easy)).join(''))
+ }else if(t==='thin'){
+ add('给自己多一个支点',box('本周小行动','列出能让你放松的人，从最安心的一位开始，试着说：“我不需要你解决，只想请你听我说 10 分钟。”')+box('如果开口有点难','先把请求写在备忘录里。若长期孤立，也可以把心理咨询作为一个稳定的支点。',true))
+ }else if(!simple){
+ add('留住已有的支持',box('本周小行动','想想最近一次让你安心的对话，给那个人发条消息。保留一两个能说真话的关系。')+box('如果时间很少','给自己留一段固定的休息时间。压力大时留意睡眠和边界，旧习惯偶尔回来也不代表之前的努力白费。',true))
+ }
+ add('写在最后',paragraphs(t==='safe'?'如果此刻身边空无一人，请记得：在你身后和前方，还有千千万万相似的人正埋头赶路。你被看见过，也会继续被看见。':closing))
+ return out
+}
+const toolsBar=`<div class="tools"><button class="outline" data-act="copy">${icon('copy')}复制结果文本</button>${resetButton}</div>`
+function result(){
+ const r=state.resultData,simple=['safe','limited'].includes(r.type)
+ slides=report(r)
+ $('app').innerHTML=(r.type==='safe'?safety:'')+`<section class="card pad summary">
+ <div class="kicker">你的探索结果 · ${tiers[r.type]}</div><h1>${r.title}</h1>
+ ${simple?'':`<div class="tags"><span class="tag">${r.line}</span>${r.leads.map(i=>'<span class="tag">'+dims[i].name+'</span>').join('')}</div>`}
+ <p class="muted">“父性”和“母性”指两类成长功能，与性别无关。家庭、学校、权威与同伴都可能影响成长。结果仅供自我探索，不能用于诊断或评判谁。</p></section>
+ <section class="card pages"><article id="slide" class="pad"></article><nav class="pager" aria-label="结果翻页"></nav></section>
+ <footer class="card pad end"><h3>边界与陪伴</h3><p class="muted">${boundary}</p>${toolsBar}</footer>`
+ show(0,false)
+ jump($('app').querySelector('h2,h1'))
+}
+function show(i,scroll=true){
+ if(i<0||i>=slides.length)return
+ page=i
+ const {title,body}=slides[i]
+ const article=$('slide')
+ article.innerHTML=`<div class="kicker">第 ${i+1} / ${slides.length} 页</div><h2>${title}</h2>${body}`
+ const end=i===slides.length-1
+ document.querySelector('.pager').innerHTML=`<button data-page="${i-1}" ${i?'':'disabled'}>${icon('prev')}上一页</button>
+ <div class="dots">${slides.map((s,n)=>`<button data-page="${n}" aria-current="${n===i}" aria-label="第${n+1}页，${s.title}"></button>`).join('')}</div>
+ <button class="primary" ${end?'data-act="top"':'data-page="'+(i+1)+'"'}>${end?'回到顶部':'下一页'+icon('next')}</button>`
+ if(scroll){
+ const h=article.querySelector('h2')
+ h.tabIndex=-1
+ h.focus({preventScroll:true})
+ article.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ }
+}
+
+function plain(html){
+ const el=document.createElement('div')
+ el.innerHTML=html
+ return el.textContent.trim()
+}
+async function copyReport(){
+ const r=state.resultData
+ const main= [r.type==='safe'?plain(safety):'','父性 / 母性创伤测试 · '+tiers[r.type],r.title]
+ if(!['safe','limited'].includes(r.type))main.push(r.line,r.leads.map(i=>dims[i].name).join('、'))
+ main.push(document.querySelector('.summary p').textContent)
+ for(const s of slides)main.push(s.title,plain(s.body.replace(/<\/(p|h3|li|summary|div|blockquote)>/g,'$&\n')))
+ main.push(boundary)
+ const reportText=main.filter(Boolean).join('\n\n')
+ try{await navigator.clipboard.writeText(reportText);toast('已复制');return}catch{}
+ const area=document.createElement('textarea')
+ area.value=reportText
+ area.readOnly=true
+ area.style.cssText='position:fixed;left:0;top:0;opacity:0'
+ document.body.append(area)
+ const prior=document.activeElement
+ let copied=false
+ try{area.focus();area.select();area.setSelectionRange(0,area.value.length);copied=document.execCommand('copy')}catch{}
+ if(copied){area.remove();prior.focus({preventScroll:true});toast('已复制')}
+ else{
+ area.style.cssText='width:100%;height:160px;font:16px/1.7 sans-serif'
+ area.setAttribute('aria-label','结果文本')
+ document.querySelector('.end').append(area)
+ area.focus();area.select()
+ toast('浏览器限制了自动复制，请手动复制选中的文本')
+ }
+}
+$('app').addEventListener('click',event=>{
+ const btn=event.target.closest('button')
+ if(!btn||btn.disabled)return
+ const {act,opt,page:target}=btn.dataset
+ if(opt!==undefined){
+ state.answers[state.currentIndex]=+opt
+ save()
+ document.querySelectorAll('.option').forEach(el=>el.setAttribute('aria-pressed',el===btn))
+ $('next').disabled=false
+ document.querySelector('.top small').textContent='已答 '+state.answers.filter(v=>v!==null).length+' 题'
+ }
+ if(act==='resume')state.phase==='test'?test():result()
+ if(act==='start')move(0)
+ if(act==='back')move(state.currentIndex-1)
+ if(act==='next')advance()
+ if(act==='reset')$('confirmReset').showModal()
+ if(act==='copy')copyReport()
+ if(act==='top')jump($('app').querySelector('h2,h1'))
+ if(target!==undefined)show(+target)
+})
+$('cancel').onclick=()=>$('confirmReset').close()
+$('clear').onclick=()=>{
+ $('confirmReset').close()
+ try{localStorage.removeItem(key)}catch{noMemory()}
+ state=fresh()
+ slides=[]
+ $('notice').textContent=''
+ welcome()
+ jump($('app').querySelector('h1'))
+}
+document.addEventListener('keydown',e=>{
+ if(!$('slide')||state.phase!=='result'||$('confirmReset').open||e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='TEXTAREA')return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+ e.preventDefault()
+ show(page+(e.key==='ArrowRight'?1:-1))
+ }
+})
+let swipe=null
+$('app').addEventListener('touchstart',e=>{
+ swipe=e.target.closest('article')&&e.touches.length===1?e.touches[0]:null
+},{passive:true})
+$('app').addEventListener('touchend',e=>{
+ if(!swipe||e.touches.length)return
+ const dx=e.changedTouches[0].clientX-swipe.clientX,dy=e.changedTouches[0].clientY-swipe.clientY
+ swipe=null
+ if(Math.abs(dx)>52&&Math.abs(dx)>Math.abs(dy)*1.6&&!window.getSelection().toString())show(page+(dx<0?1:-1))
+},{passive:true})
+restore()
+if(state.phase==='test')test()
+else if(state.phase==='result')result()
+else welcome()
+if(restoreText)toast(restoreText)
+</script>
+</body></html>
